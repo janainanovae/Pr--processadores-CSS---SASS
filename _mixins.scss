@@ -1,0 +1,50 @@
+@use 'variaveis' as v;
+
+// Mixin 1: Botão padrão reutilizável
+@mixin botao-padrao($cor-fundo: v.$cor-primaria, $cor-texto: #ffffff) {
+  display: inline-block;
+  padding: calc(v.$espacamento * 0.75) calc(v.$espacamento * 1.5);
+  background-color: $cor-fundo;
+  color: $cor-texto;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  border-radius: calc(v.$raio-borda / 2);
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: v.$cor-primaria-escura;
+    transform: translateY(-2px);
+  }
+}
+
+// Mixin 2: Alinhamento Flexbox
+@mixin flex-centro($direcao: row, $gap: v.$espacamento, $justificar: center) {
+  display: flex;
+  flex-direction: $direcao;
+  align-items: center;
+  justify-content: $justificar;
+  gap: $gap;
+}
+
+// Mixin 3: Container centralizado com padding responsivo
+@mixin container {
+  width: 100%;
+  max-width: v.$largura-maxima;
+  margin: 0 auto;
+  padding: 0 calc(v.$espacamento * 1.25);
+}
+
+// Mixin 4: Media query para responsividade
+@mixin responder-a($tamanho) {
+  @if $tamanho == tablet {
+    @media (max-width: v.$breakpoint-tablet) {
+      @content;
+    }
+  } @else if $tamanho == mobile {
+    @media (max-width: v.$breakpoint-mobile) {
+      @content;
+    }
+  }
+}

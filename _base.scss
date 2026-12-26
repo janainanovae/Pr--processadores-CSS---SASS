@@ -1,0 +1,41 @@
+@use 'variaveis' as v;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: v.$fonte-tamanho-base;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: v.$fonte-principal;
+  color: v.$cor-texto;
+  background-color: v.$cor-fundo;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: v.$cor-escura;
+}

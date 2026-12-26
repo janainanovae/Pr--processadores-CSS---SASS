@@ -1,0 +1,140 @@
+@use 'variaveis' as v;
+@use 'mixins' as m;
+
+// Navegação (BEM)
+.navegacao {
+  &__lista {
+    @include m.flex-centro(row, calc(v.$espacamento * 1.5));
+
+    @include m.responder-a(mobile) {
+      flex-wrap: wrap;
+      gap: v.$espacamento;
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+    font-weight: 500;
+    color: v.$cor-texto-suave;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &--ativo {
+      color: v.$cor-primaria;
+    }
+  }
+}
+
+// Botões (BEM)
+.botao {
+  @include m.botao-padrao;
+
+  &--secundario {
+    @include m.botao-padrao(v.$cor-secundaria, v.$cor-escura);
+
+    &:hover {
+      background-color: #0891b2;
+      color: #ffffff;
+    }
+  }
+}
+
+// Hero (BEM)
+.hero {
+  background: linear-gradient(135deg, v.$cor-escura 0%, v.$cor-primaria-escura 100%);
+  color: #ffffff;
+  padding: calc(v.$espacamento-secao * 1.2) 0;
+  text-align: center;
+
+  &__titulo {
+    color: #ffffff;
+    font-size: v.$fonte-tamanho-hero;
+    margin-bottom: v.$espacamento;
+
+    @include m.responder-a(tablet) {
+      font-size: calc(v.$fonte-tamanho-hero * 0.75);
+    }
+  }
+
+  &__descricao {
+    font-size: v.$fonte-tamanho-lg;
+    color: #e2e8f0;
+    max-width: 680px;
+    margin: 0 auto calc(v.$espacamento * 2);
+  }
+
+  &__acoes {
+    @include m.flex-centro(row, v.$espacamento);
+    flex-wrap: wrap;
+  }
+}
+
+// Card de Serviço / Portfólio (BEM)
+.card {
+  background-color: v.$cor-superficie;
+  border: 1px solid v.$cor-borda;
+  border-radius: v.$raio-borda;
+  padding: calc(v.$espacamento * 1.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  &__icone {
+    font-size: 2rem;
+    margin-bottom: calc(v.$espacamento * 0.75);
+  }
+
+  &__titulo {
+    font-size: v.$fonte-tamanho-lg;
+    margin-bottom: calc(v.$espacamento / 2);
+  }
+
+  &__texto {
+    color: v.$cor-texto-suave;
+    font-size: 0.95rem;
+  }
+}
+
+// Formulário de Contato (BEM)
+.formulario {
+  max-width: 640px;
+  margin: 0 auto;
+  background-color: v.$cor-superficie;
+  padding: calc(v.$espacamento * 2);
+  border-radius: v.$raio-borda;
+  border: 1px solid v.$cor-borda;
+
+  &__grupo {
+    margin-bottom: calc(v.$espacamento * 1.25);
+  }
+
+  &__rotulo {
+    display: block;
+    font-weight: 600;
+    margin-bottom: calc(v.$espacamento / 2);
+    font-size: v.$fonte-tamanho-sm;
+  }
+
+  &__campo {
+    width: 100%;
+    padding: calc(v.$espacamento * 0.75);
+    border: 1px solid v.$cor-borda;
+    border-radius: calc(v.$raio-borda / 2);
+    font-family: v.$fonte-principal;
+    font-size: v.$fonte-tamanho-base;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: v.$cor-primaria;
+    }
+  }
+
+  &__campo--area {
+    min-height: 120px;
+    resize: vertical;
+  }
+}

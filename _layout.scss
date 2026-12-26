@@ -1,0 +1,97 @@
+@use 'variaveis' as v;
+@use 'mixins' as m;
+
+.container {
+  @include m.container;
+}
+
+.cabecalho {
+  background-color: v.$cor-superficie;
+  border-bottom: 1px solid v.$cor-borda;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__conteudo {
+    @include m.flex-centro(row, v.$espacamento, space-between);
+    padding: v.$espacamento 0;
+
+    @include m.responder-a(tablet) {
+      flex-direction: column;
+      gap: calc(v.$espacamento * 0.75);
+    }
+  }
+
+  &__logo {
+    font-size: v.$fonte-tamanho-lg;
+    font-weight: 800;
+    color: v.$cor-primaria;
+    text-decoration: none;
+
+    span {
+      color: v.$cor-secundaria;
+    }
+  }
+}
+
+.secao {
+  padding: v.$espacamento-secao 0;
+
+  &--alternada {
+    background-color: v.$cor-superficie;
+  }
+
+  &__titulo {
+    font-size: v.$fonte-tamanho-xl;
+    text-align: center;
+    margin-bottom: calc(v.$espacamento / 2);
+  }
+
+  &__subtitulo {
+    color: v.$cor-texto-suave;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto calc(v.$espacamento * 2.5);
+  }
+
+  @include m.responder-a(tablet) {
+    padding: calc(v.$espacamento-secao * 0.7) 0;
+  }
+}
+
+.grade {
+  display: grid;
+  gap: calc(v.$espacamento * 1.5);
+
+  &--3-colunas {
+    grid-template-columns: repeat(3, 1fr);
+
+    @include m.responder-a(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include m.responder-a(mobile) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &--2-colunas {
+    grid-template-columns: repeat(2, 1fr);
+
+    @include m.responder-a(tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.rodape {
+  background-color: v.$cor-escura;
+  color: #cbd5e1;
+  padding: calc(v.$espacamento * 2) 0;
+  text-align: center;
+  font-size: v.$fonte-tamanho-sm;
+
+  &__texto {
+    margin-bottom: calc(v.$espacamento / 2);
+  }
+}
